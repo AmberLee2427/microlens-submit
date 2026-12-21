@@ -4,6 +4,5 @@
 *.json
 *.png
 output/
-drive_backup/
 *_results/
 *_cache/

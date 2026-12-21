@@ -1,7 +1,7 @@
-"""Run the existing gdrive CLI over IPv4 for this process only.
+"""Connect to Drive over IPv4 for this process only.
 
-On this Mac, Python's default Google connections took over 30 seconds while
-IPv4 completed in 0.11 seconds. This leaves the CLI and credentials unchanged.
+On the Mac these ran on, Python's default Google connections took over 30
+seconds while IPv4 completed in 0.11 seconds.
 """
 
 import socket
@@ -16,8 +16,3 @@ def ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
 
 
 socket.getaddrinfo = ipv4_getaddrinfo
-
-if __name__ == "__main__":
-    from gdrive.cli import main
-
-    raise SystemExit(main())

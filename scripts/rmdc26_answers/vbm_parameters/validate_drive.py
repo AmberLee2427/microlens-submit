@@ -1,27 +1,27 @@
-"""Before publishing: rebuild released Experienced curves of every type from Drive.
+"""Rebuild a sample of released Experienced curves of every type from Drive.
 
 validate_drive.py I N checks shard I of N, so shards can run side by side (about
 1 GB each). Finished events are kept in validation_drive.csv and skipped.
 """
 
 import sys
+from pathlib import Path
 
-import drive  # noqa: puts gdrive on the path
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-sys.path.append(str(drive.Path(__file__).resolve().parent.parent / "experienced_bagle_adapter"))
-from catalog_render import RangeFile
+sys.path.append(str(Path(__file__).resolve().parent.parent / "experienced_bagle_adapter"))
+from catalog_render import RangeFile, connect
 from vbm_example import relative_flux, relative_flux_from_positions
 
 POS = [f"{a}_{x}_thE" for a in ("Source", "Source2", "lens0", "lens1", "lens2", "lens3") for x in "xy"]
-OUT = drive.Path("validation_drive.csv")
+OUT = Path("validation_drive.csv")
 
 
 def main(shard=0, shards=1, per_type=12):
     P = pd.read_parquet("output/RMDC26_Experienced_VBM_parameters.parquet").set_index("name", drop=False)
-    f = RangeFile(drive.connect()[0])
+    f = RangeFile(connect()[0])
     pf = pq.ParquetFile(f)
     j = pf.schema_arrow.names.index("name")
     group = {pf.metadata.row_group(i).column(j).statistics.min: i for i in range(pf.num_row_groups)}
