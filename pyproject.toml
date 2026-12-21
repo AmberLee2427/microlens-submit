@@ -82,3 +82,7 @@ target-version = ['py38']
 [tool.isort]
 profile = "black"
 line_length = 120
+
+# These need BAGLE and the RMDC26 truth tables
+[tool.pytest.ini_options]
+addopts = "--ignore=scripts/rmdc26_answers"

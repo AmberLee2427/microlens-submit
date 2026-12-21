@@ -1,0 +1,8 @@
+# Data and results stay local.
+*.parquet
+*.csv
+*.json
+*.png
+output/
+*_results/
+*_cache/

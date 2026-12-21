@@ -1,0 +1,2 @@
+# Stock VBM version used for the Experienced comparison, with Method.Nopoly.
+VBMicrolensing==5.4.1
