@@ -10,4 +10,5 @@ exclude =
     *.egg-info,
     .venv,
     venv,
-    test_env
+    test_env,
+    scripts/rmdc26_answers/*

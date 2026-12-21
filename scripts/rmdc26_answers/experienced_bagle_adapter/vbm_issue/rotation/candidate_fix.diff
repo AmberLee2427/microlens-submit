@@ -1,0 +1,28 @@
+--- a/VBMicrolensingLibrary.cpp
++++ b/VBMicrolensingLibrary.cpp
+@@ -4181,6 +4181,12 @@
+ #endif
+
+ 		mi = fabs((scan->ds - scan2->ds) * mi * 0.5) + fabs(scan->parab * 1.5 * fabs(cmp2 / (cmp_2)-1)) + er3;
++#ifdef FIXLARGE
++		if (cmp_2 > 1.0) mi += fabs(scan->parab);
++#endif
++#ifdef FIXBINARY
++		mi += fabs(scan->parab) * cmp2 * 0.1;
++#endif
+ #ifdef _noparab
+ 		mi = fabs(scan->parab) * 2 + 0 * fabs((scan->x2 + scan2->x2) * (scan2->x1 - scan->x1) / 2 * cmp * cmp / 6);
+ 		scan->parab = 0.;
+@@ -4577,6 +4583,12 @@
+ #endif
+
+ 		mi = fabs((scan->ds - scan2->ds) * mi * 0.5) + fabs(scan->parab * 1.5 * fabs(cmp2 / (cmp_2)-1)) + er3;
++#ifdef FIXLARGE
++		if (cmp_2 > 1.0) mi += fabs(scan->parab);
++#endif
++#ifdef FIXBINARY
++		mi += fabs(scan->parab) * cmp2 * 0.1;
++#endif
+ #ifdef _noparab
+ 		mi = fabs(scan->parab) * 2 + 0 * fabs((scan->x2 + scan2->x2) * (scan2->x1 - scan->x1) / 2 * cmp * cmp / 6);
+ 		scan->parab = 0.;
